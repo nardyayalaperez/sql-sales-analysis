@@ -2,9 +2,11 @@
 ===============================================================================
 Database Exploration
 ===============================================================================
-Purpose:
-- Explore the structure of the database.
-- List all tables and check the columns and data types of each table.
+Goal:
+- Understand which tables exist and what information each one contains.
+
+Key findings:
+- 3 tables in the gold schema: 2 dimensions (customers, products) and 1 fact (sales).
 
 Tables used:
 - INFORMATION_SCHEMA.TABLES
@@ -13,14 +15,26 @@ Tables used:
 */
 
 -- Explore all objects in the database
-SELECT * FROM INFORMATION_SCHEMA.TABLES
+SELECT
+  TABLE_CATALOG,
+  TABLE_SCHEMA,
+  TABLE_NAME,
+  TABLE_TYPE
+FROM INFORMATION_SCHEMA.TABLES
+  
+-- The gold schema contains 3 tables: dim_customers, dim_products and fact_sales.
+-- This is a star schema: fact_sales stores the transactions and connects to
+-- customers and products through customer_key and product_key.
 
--- The database contains 3 tables in the gold schema:
--- dim_customers, dim_products and fact_sales.
-
-
+  
 -- Explore all columns of a table
-SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+SELECT 
+  SELECT
+    COLUMN_NAME,
+    DATA_TYPE,
+    IS_NULLABLE,
+    CHARACTER_MAXIMUM_LENGTH
+FROM INFORMATION_SCHEMA.COLUMNS
 WHERE TABLE_NAME = 'dim_customers'
 
 -- dim_customers contains customer details such as country, gender,
