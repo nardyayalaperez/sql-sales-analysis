@@ -20,7 +20,7 @@ SELECT
   TABLE_SCHEMA,
   TABLE_NAME,
   TABLE_TYPE
-FROM INFORMATION_SCHEMA.TABLES
+FROM INFORMATION_SCHEMA.TABLES;
   
 -- The gold schema contains 3 tables: dim_customers, dim_products and fact_sales.
 -- This is a star schema: fact_sales stores the transactions and connects to
@@ -34,7 +34,7 @@ SELECT
   IS_NULLABLE,
   CHARACTER_MAXIMUM_LENGTH
 FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_NAME = 'dim_customers'
+WHERE TABLE_NAME = 'dim_customers';
 
 -- dim_customers contains customer details such as country, gender,
 -- marital status and birthdate, which will be used to segment customers.
