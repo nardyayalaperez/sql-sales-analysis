@@ -29,6 +29,7 @@ SELECT AVG(price) AS avg_price FROM gold.fact_sales;
 -- Find the total number of orders
 SELECT COUNT(order_number) AS total_orders FROM gold.fact_sales;
 SELECT COUNT(DISTINCT order_number) AS total_orders FROM gold.fact_sales;
+
 -- Result: 60,398 total rows vs. 27,659 unique orders (~2.18 items per order).
 -- Using DISTINCT is required because fact_sales is at the order-line level.
 
@@ -42,10 +43,12 @@ SELECT COUNT(DISTINCT product_key) AS total_products FROM gold.dim_products;
 
 -- Find the total number of customers
 SELECT COUNT(customer_key) AS total_customers FROM gold.dim_customers;
+
 -- Result: 18,484 registered customers.
 -- Note: A customer might be registered without having placed any orders yet, so we verify active buyers in the sales table.
 
 SELECT COUNT(DISTINCT customer_key) AS total_customers FROM gold.fact_sales;
+
 -- Result: 18,484 in both queries. All registered customers have placed at least one order.
 
  -- Generate a Report that shows all key metrics of the business
