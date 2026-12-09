@@ -56,7 +56,7 @@ category,
 AVG(cost) AS avg_costs
 FROM gold.dim_products
 GROUP BY category
-ORDER BY avg_costs DESC
+ORDER BY avg_costs DESC;
 
 -- Result: Bikes ($949) | Components ($264) | NULL ($28) | Clothing ($24) | Accessories ($13).
 
@@ -68,7 +68,7 @@ FROM gold.fact_sales AS f
 LEFT JOIN gold.dim_products AS p
 ON p.product_key = f.product_key
 GROUP BY p.category
-ORDER BY total_revenues DESC
+ORDER BY total_revenues DESC;
 
 -- Result: Bikes generate the vast majority of total revenue. Despite having the highest average unit cost ($949), 
 -- their high selling price makes them the primary profit and revenue engine of the business.
@@ -87,7 +87,7 @@ GROUP BY
 c.customer_key,
 c.first_name,
 c.last_name
-ORDER BY total_revenue DESC
+ORDER BY total_revenue DESC;
 
 -- Result: Kaitlyn and Nicole are the top revenue-generating customers.
 
@@ -100,6 +100,6 @@ LEFT JOIN gold.dim_customers AS c
 ON c.customer_key = f.customer_key
 GROUP BY
 c.country
-ORDER BY total_sold_items DESC
+ORDER BY total_sold_items DESC;
 
 -- Result: United States leads in unit volume, followed by Australia and Canada.
