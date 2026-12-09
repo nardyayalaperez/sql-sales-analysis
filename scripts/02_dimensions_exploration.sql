@@ -21,7 +21,7 @@ Tables used:
 
 -- Explore All Countries our customers come from
 
-SELECT DISTINCT country FROM gold.dim_customers
+SELECT DISTINCT country FROM gold.dim_customers;
 
 -- Customers come from 6 countries: Germany, United States, Australia,
 -- United Kingdom, Canada and France. The business operates mainly in
@@ -32,7 +32,7 @@ SELECT DISTINCT country FROM gold.dim_customers
 -- Explore All Categories "The major Divisions"
 
 SELECT DISTINCT category, subcategory, product_name FROM gold.dim_products
-ORDER BY 1,2, 3
+ORDER BY 1,2, 3;
 
 -- Products are organized in 3 levels: category > subcategory > product.
 -- There are 4 categories: Accessories, Bikes, Clothing and Components.
